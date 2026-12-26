@@ -1,1 +1,49 @@
-# AmirWeb-Tunnel
+# AmirWeb Tunnel
+
+A Persian, right-to-left VPN client for Android and Windows. The client imports signed `.am`, `.amb` and `amir://v1/` packages. An external publisher signs the names, connection messages and VPN settings together.
+
+## Features
+
+- Android VPN service with embedded OpenVPN and WireGuard engines, a foreground notification, and optional per-app inclusion for launchable apps
+- Windows 10/11 x64 desktop client using the official installed engines and a separate connection helper that requests elevation
+- Local file picker, incoming files, password-protected imports, signed text links, favorites, search, bulk latency checks, individual and bulk deletion
+- Four color themes and three connection layouts, with a connection banner after OpenVPN reports CONNECTED or WireGuard reports a handshake
+- Android Keystore and Windows DPAPI for local storage. No analytics, cloud sync or subscription server
+
+## Use
+
+On Android, open a package from a file manager or share it to the app. File associations depend on the originating app and MIME type. The + menu also accepts files and pasted links. Use a current Android System WebView. Android 8 (API 26) is the minimum SDK.
+
+On Windows, keep the extracted files together and run AmirWeb Tunnel.exe. Install Microsoft Edge WebView2 Runtime and the corresponding official [OpenVPN Community](https://openvpn.net/community-downloads/) or [WireGuard](https://www.wireguard.com/install/) client in its default Program Files directory. The optional file and URL handlers can be registered in Settings. Existing defaults can still take priority. Windows uses the routes defined by the VPN profile and server. Per-app selection is Android only.
+
+OpenVPN for Android uses a full-device default route for each address family it receives, scoped to selected apps when configured. If no DNS server is provided, Android OpenVPN uses Cloudflare DNS inside the tunnel. WireGuard respects the supplied AllowedIPs and DNS. Idle peers may need traffic from an included app before the first handshake. Latency checks use a TCP connection or ICMP reachability and are separate from VPN authentication. An unavailable measurement is not a connection verdict.
+
+## Build from source
+
+Use a fresh cache and output directory outside this repository. On Windows set these environment variables before invoking Python 3.10+.
+
+| Variable | Purpose |
+| --- | --- |
+| AW_CACHE | Absolute directory for build inputs and scratch files. The android-build subdirectory is recreated. |
+| AW_OUTPUT | Directory for packaged applications |
+| AW_READER | 32 deployment-specific random bytes encoded as unpadded base64url. Use a fresh value for an independent build. |
+| JAVA_HOME | Java 21 root with java and keytool |
+| BUILD_TOOLS | Path to Android SDK build-tools 37 with aapt2, apksigner, D8 and zipalign |
+| AW_KEYSTORE | Absolute path to a private Android PKCS12 keystore with alias amirweb. A new one is created if absent. |
+| AW_STOREPASS | Password of the private keystore |
+
+The repository keeps the source files side by side. Run `python build.py android` or `python build.py windows` from the checkout. The launcher stages a temporary directory with platform resources in the Android and Windows build layouts. In a structured source archive run `python android/build.py` or `python windows/build.py`. The latter needs Windows x64, .NET Framework 4.8 and its C# compiler. Dependencies are downloaded into the cache and checked against pinned SHA-256 digests. The build scripts do not need a publisher signing key. An independent distribution needs a matching publisher verification key in publisher.js and matching reader material. Unrelated reader values cannot import this publisher's packages.
+
+## Security and verification
+
+The client checks the ECDSA P-256 publisher signature before requesting a password or decoding an envelope. The authenticated payload uses AES-256-GCM. Password-protected envelopes combine a PBKDF2-SHA256 factor (600,000 iterations) with the deployment reader material using HKDF-SHA256. Passwords are checked on import. The local profile remains available to that device until deleted. Offline clients must access the clear settings during use, so the reader material is not a durable secrecy boundary against a device owner. Someone can forward an intact package. Changing its signed contents invalidates it.
+
+Profiles are limited to self-contained client configurations. External scripts and file references are unsupported. Windows WireGuard uses a transient tunnel service and a restricted temporary configuration accessible to administrators and SYSTEM during the session. A crash or forced shutdown may leave the service or file behind. OpenVPN uses standard input. See [test plan](TESTING.md) for deployment checks.
+
+## Components and source
+
+The client source is distributed under GPL-2.0-or-later with the linking exceptions described in [the OpenVPN for Android notice](ics-openvpn.txt) for OpenSSL and Apache-2.0 libraries. Third-party components retain their own licenses. The private publishing tool, credentials, signing files and VPN profiles are outside this repository.
+
+- [OpenVPN for Android v0.7.69](https://github.com/schwabe/ics-openvpn/tree/v0.7.69) provides the unmodified OpenVPN executable and shared library. Corresponding sources and build scripts are in that release tree and its submodules.
+- [WireGuard Android tunnel 1.0.20260102](https://repo.maven.apache.org/maven2/com/wireguard/android/tunnel/1.0.20260102/) and [wireguard-go](https://git.zx2c4.com/wireguard-go/), with AndroidX collection 1.1.0.
+- The interface uses Vazirmatn, Lucide icons and pako 2.1.0. See the included license texts. Windows packages include Microsoft WebView2 notices.

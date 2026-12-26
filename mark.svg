@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<defs>
+ <linearGradient id="bg" x2=".92" y2="1"><stop stop-color="#132f4d"/><stop offset=".65" stop-color="#091529"/><stop offset="1" stop-color="#101439"/></linearGradient>
+ <linearGradient id="a" x1="0" x2=".65" y1=".9" y2="0"><stop stop-color="#06adf5"/><stop offset=".56" stop-color="#59fff1"/><stop offset="1" stop-color="#b2fff3"/></linearGradient>
+ <linearGradient id="b" x1=".85" x2=".25" y1="1" y2="0"><stop stop-color="#6653fb"/><stop offset=".6" stop-color="#3386ff"/><stop offset="1" stop-color="#1559b5"/></linearGradient>
+ <linearGradient id="c" x2="1" y2=".1"><stop stop-color="#14bdec"/><stop offset="1" stop-color="#8affda"/></linearGradient>
+</defs>
+<rect width="128" height="128" rx="31" fill="url(#bg)"/>
+<path d="M56 26Q65 15 74 30L111 102H88L58 42Z" fill="url(#b)"/>
+<path d="M15 102L52 29Q56 21 65 21Q73 21 77 30L82 40Q73 30 66 44L37 102Z" fill="url(#a)"/>
+<path d="M46 102L62 70Q64 66 68 66H91L100 84H74Q71 84 69 88L62 102Z" fill="url(#c)"/>
+<path d="M91 66L100 84H85L76 66Z" fill="#115bd0" opacity=".27"/>
+</svg>
