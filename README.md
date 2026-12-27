@@ -1,11 +1,22 @@
 # AmirWeb Tunnel
 
+### دانلود نسخهٔ ۱٫۲٫۰
+
+[اندروید ۸ به بالا · APK یونیورسال](https://github.com/amir-nazarmohammadi/AmirWeb-Tunnel/releases/download/v1.2.0/AmirWeb-Tunnel-1.2.0-universal.apk) · [ویندوز ۱۰ و ۱۱ · x64](https://github.com/amir-nazarmohammadi/AmirWeb-Tunnel/releases/download/v1.2.0/AmirWeb-Tunnel-1.2.0-Windows-x64.zip) · [راهنمای نصب و فایل‌های انتشار](https://github.com/amir-nazarmohammadi/AmirWeb-Tunnel/releases/latest)
+
+هر دو نسخه رایگان‌اند. در ویندوز، فایل ZIP را کامل استخراج کنید و برنامه را با موتور رسمی OpenVPN Community یا WireGuard و WebView2 اجرا کنید. در اندروید هر دو موتور داخل یک فایل نصب قرار دارند.
+
+در تنظیمات اندروید، «تونل برنامه‌ها» را باز کنید و یکی از سه حالت «همه»، «فقط برنامه‌های انتخابی» یا «همه به‌جز برنامه‌های انتخابی» را انتخاب کنید. تغییرات پس از اتصال مجدد اعمال می‌شوند. اگر اندروید دسترسی به شبکه بدون VPN را مسدود کرده باشد، برنامه‌های خارج از تونل ممکن است اینترنت نداشته باشند.
+
+### About
+
 A Persian, right-to-left VPN client for Android and Windows. The client imports signed `.am`, `.amb` and `amir://v1/` packages. An external publisher signs the names, connection messages and VPN settings together.
 
 ## Features
 
-- Android VPN service with embedded OpenVPN and WireGuard engines, a foreground notification, and optional per-app inclusion for launchable apps
+- Android VPN service with embedded OpenVPN and WireGuard engines, a foreground notification, and independent inclusion and exclusion lists for launchable apps. A single APK includes arm64-v8a, armeabi-v7a, x86_64 and x86 libraries
 - Windows 10/11 x64 desktop client using the official installed engines and a separate connection helper that requests elevation
+- Optional support page with one-click address copying for six networks. No payment is needed to use the app. The Telegram shortcut remains in Settings.
 - Local file picker, incoming files, password-protected imports, signed text links, favorites, search, bulk latency checks, individual and bulk deletion
 - Black and gold falcon artwork with platinum, rose gold and bronze themes and three connection layouts, with a connection banner after OpenVPN reports CONNECTED or WireGuard reports a handshake
 - Android Keystore and Windows DPAPI for local storage. No analytics, cloud sync or subscription server

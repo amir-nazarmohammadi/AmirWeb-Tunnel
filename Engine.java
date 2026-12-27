@@ -54,6 +54,7 @@ public final class Engine extends VpnService {
   volatile LocalServerSocket server;
   GoBackend backend;
   final ArrayList<String> apps=new ArrayList<>();
+  boolean exclude;
   final ArrayDeque<FileDescriptor> fds=new ArrayDeque<>();
   String address,addr6,user,pass;
   int prefix=32,prefix6=128,mtu=1500;
@@ -88,6 +89,10 @@ public final class Engine extends VpnService {
    boolean wire="WireGuard".equals(req.optString("type"));
    try{
     JSONArray list=req.getJSONArray("apps");
+    String mode=req.getString("mode");
+    exclude="exclude".equals(mode);
+    if(!"all".equals(mode)&&!"include".equals(mode)&&!exclude)throw new IllegalArgumentException();
+    if("all".equals(mode)!=(list.length()==0))throw new IllegalArgumentException();
     for(int i=0;i<list.length();i++)apps.add(list.getString(i));
     if(wire)wireguard(req.getString("raw"));else openvpn(req.getString("raw"));
    }catch(Throwable problem){
@@ -104,7 +109,10 @@ public final class Engine extends VpnService {
    Config cfg=Config.parse(new ByteArrayInputStream(body.getBytes(StandardCharsets.UTF_8)));
    if(!apps.isEmpty()){
     Interface i=cfg.getInterface();
-    Interface f=new Interface.Builder().setKeyPair(i.getKeyPair()).addAddresses(i.getAddresses()).addDnsServers(i.getDnsServers()).addDnsSearchDomains(i.getDnsSearchDomains()).setListenPort(i.getListenPort().orElse(0)).setMtu(i.getMtu().orElse(0)).includeApplications(apps).build();
+    Interface.Builder routing=new Interface.Builder().setKeyPair(i.getKeyPair()).addAddresses(i.getAddresses()).addDnsServers(i.getDnsServers()).addDnsSearchDomains(i.getDnsSearchDomains()).setListenPort(i.getListenPort().orElse(0)).setMtu(i.getMtu().orElse(0));
+    if(exclude)routing.excludeApplications(apps);
+    else routing.includeApplications(apps);
+    Interface f=routing.build();
     cfg=new Config.Builder().setInterface(f).addPeers(cfg.getPeers()).build();
    }
    backend=new GoBackend(getApplicationContext());
@@ -190,7 +198,10 @@ public final class Engine extends VpnService {
       if(addr6!=null)b.addAddress(addr6,prefix6).addRoute("::",0);
       if(dns.isEmpty())b.addDnsServer(address!=null?"1.1.1.1":"2606:4700:4700::1111");
       else for(String d:dns)b.addDnsServer(d);
-      for(String id:apps)b.addAllowedApplication(id);
+      for(String id:apps){
+       if(exclude)b.addDisallowedApplication(id);
+       else b.addAllowedApplication(id);
+      }
       if(Build.VERSION.SDK_INT>=29)b.setMetered(false);
       try(ParcelFileDescriptor tun=b.establish()){
        if(tun==null)throw new IOException();

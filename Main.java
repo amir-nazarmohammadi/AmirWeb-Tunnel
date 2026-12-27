@@ -152,6 +152,14 @@ public final class Main extends Activity {
     }
     runOnUiThread(()->{
      try{switch(op){
+      case "copyWallet":
+       try{
+        String address=m.getString("address");
+        if(!address.matches("[0-9A-Za-z_-]{32,64}"))throw new IllegalArgumentException();
+        getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("AmirWeb Tunnel",address));
+        emit(obj("op","walletCopied","idx",m.getInt("idx")));
+       }catch(Exception e){notice("کپی انجام نشد. آدرس را انتخاب و کپی کنید.");}
+       break;
       case "channel":startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://t.me/amir_webstudio")));break;
       case "pick":startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_ALLOW_MULTIPLE,true),1);break;
       case "start":pending=m;if(Build.VERSION.SDK_INT>=33&&checkSelfPermission("android.permission.POST_NOTIFICATIONS")!=PackageManager.PERMISSION_GRANTED)requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"},3);else begin();break;

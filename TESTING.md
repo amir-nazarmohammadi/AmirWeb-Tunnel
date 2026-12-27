@@ -7,4 +7,8 @@
 5. On Windows, test both engines using official installations and a standard user account. Exercise UAC cancellation, disconnect, exit and restart. Check that the temporary WireGuard service and its restricted file are removed after disconnect.
 6. Confirm the device vault persists after restart and that deleting a single item or all items updates the next launch. Exercise long names, Persian, emoji, empty lists and large sets. Test both successful and unanswered latency checks.
 
+7. Upgrade from 1.1 without resetting the app. Check that the old app selection is still in include mode. For each VPN engine test all apps, only a chosen browser, and all except a different browser. Reconnect after each change. Confirm the lists remain independent after a restart. Confirm cancelling a draft leaves the active selection unchanged.
+8. Open Support on Android and Windows. Confirm the six copy buttons each copy exactly the displayed address, including case and punctuation. Test long addresses at 320 pixels. Clipboard failures should leave the text selectable. No transfer or external web request is needed.
+9. Confirm the signed universal APK contains all three native libraries for each advertised ABI. Check 16 KB ELF segment alignment on both 64-bit architectures. Verify that downloads match the checksums in the release.
+
 A UI status event test alone does not establish that the VPN transports traffic. Run the device checks before a production rollout.

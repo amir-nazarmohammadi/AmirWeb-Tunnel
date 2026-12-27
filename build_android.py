@@ -46,7 +46,7 @@ run(bt/'zipalign','-f','-P','16','4','base.apk','aligned.apk')
 keystore=Path(os.environ['AW_KEYSTORE']).resolve()
 if not keystore.exists():
  run(java/'keytool','-genkeypair','-alias','amirweb','-keystore',keystore,'-storetype','PKCS12','-storepass:env','AW_STOREPASS','-keyalg','RSA','-keysize','3072','-validity','10000','-dname','CN=AmirWeb Tunnel')
-apk=out/'AmirWeb-Tunnel-1.1.0.apk'
+apk=out/'AmirWeb-Tunnel-1.2.0-universal.apk'
 sign=[java/'java','-jar',bt/'lib/apksigner.jar']
 run(*sign,'sign','--ks',keystore,'--ks-pass','env:AW_STOREPASS','--ks-key-alias','amirweb','--v4-signing-enabled','false','--out',apk,'aligned.apk')
 run(*sign,'verify','--verbose',apk)

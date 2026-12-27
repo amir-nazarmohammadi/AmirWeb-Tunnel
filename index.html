@@ -36,17 +36,32 @@
 <section id="settings">
 <div class="between"><h2>تنظیمات</h2><i data-icon="SlidersHorizontal"></i></div>
 <div id="opts"></div>
-<div class="about" dir="ltr"><img src="mark.svg" alt=""><div>AmirWeb Tunnel<small>VERSION 1.1.0</small></div></div>
+<div class="about" dir="ltr"><img src="mark.svg" alt=""><div>AmirWeb Tunnel<small>VERSION 1.2.0</small></div></div>
+</section>
+<section id="support">
+<div class="supportWrap">
+<div class="giving">
+<div class="heart"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21 3.8 13A5.9 5.9 0 1 1 12 4.7 5.9 5.9 0 1 1 20.2 13Z"/></svg></div>
+<h2>حمایت از توسعه‌دهنده (اختیاری)</h2>
+<p>استفاده از <bdi>AmirWeb Tunnel</bdi> رایگان است و برای استفاده از امکانات برنامه نیازی به پرداخت هزینه ندارید.</p>
+<p>اگر از پروژه خوشتون اومده و تمایل دارید از ادامه توسعه و بهبود اون حمایت کنید، می‌تونید از طریق بخش <bdi>Donate</bdi> و با ارز دیجیتال به‌صورت کاملاً اختیاری از پروژه حمایت کنید.</p>
+<p>حمایت شما به توسعه و نگهداری این پروژه کمک می‌کنه و باعث دلگرمی ما میشه❤️</p>
+</div>
+<div class="walletHead"><span>انتخاب شبکه</span></div>
+<div id="wallets"></div>
+<p class="walletNote">قبل از ارسال، شبکه و آدرس را در کیف پول خود بررسی کنید.</p>
+</div>
 </section>
 </main>
 <nav>
 <button data-do="home"><i data-icon="House"></i>خانه</button>
 <button data-do="servers"><i data-icon="Server"></i>سرورها</button>
 <button data-do="settings"><i data-icon="Settings"></i>تنظیمات</button>
-<button data-do="channel"><i data-icon="Send"></i>کانال</button>
+<button data-do="support"><i><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 21 3.8 13A5.9 5.9 0 1 1 12 4.7 5.9 5.9 0 1 1 20.2 13Z"/></svg></i>حمایت</button>
 </nav>
 </div>
 <div id="cover" hidden><div id="sheet" role="dialog" aria-modal="true" aria-labelledby="title"><div class="between"><h2 id="title"></h2><button data-do="close" data-icon="X" aria-label="بستن"></button></div><div id="inside"></div></div></div>
+<span id="copied" role="status"></span>
 <div id="toast" role="status" hidden></div>
 <script src="pako.min.js"></script><script src="icons.js"></script><script src="publisher.js"></script><script src="codec.js"></script><script src="app.js"></script>
 </body></html>

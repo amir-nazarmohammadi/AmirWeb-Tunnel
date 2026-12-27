@@ -17,6 +17,8 @@ using System.Web.Script.Serialization;
 using Microsoft.Web.WebView2.WinForms;
 using Microsoft.Web.WebView2.Core;
 
+[assembly: AssemblyVersion("1.2.0.0")]
+[assembly: AssemblyFileVersion("1.2.0.0")]
 namespace AmirWeb {
  sealed partial class Client : Form {
   readonly WebView2 web=new WebView2();
@@ -123,6 +125,14 @@ namespace AmirWeb {
    switch((string)m["op"]){
     case "ready":LoadVault();break;
     case "save":SaveVault((string)m["data"]);break;
+    case "copyWallet":
+     try{
+      string address=(string)m["address"];
+      if(!System.Text.RegularExpressions.Regex.IsMatch(address,@"^[0-9A-Za-z_-]{32,64}\z"))throw new ArgumentException();
+      Clipboard.SetText(address);
+      Post(new{op="walletCopied",idx=(int)m["idx"]});
+     }catch(Exception){Notice("کپی انجام نشد. آدرس را انتخاب و کپی کنید.");}
+     break;
     case "channel":Process.Start("https://t.me/amir_webstudio");break;
     case "pick":using(var d=new OpenFileDialog{Filter="AmirWeb Tunnel|*.am;*.amb",Multiselect=true})if(d.ShowDialog()==DialogResult.OK)foreach(string path in d.FileNames)Accept(path);break;
     case "register":if(Register())Notice("فرمت‌ها ثبت شدند. برنامه را از همین پوشه اجرا کنید.");break;
