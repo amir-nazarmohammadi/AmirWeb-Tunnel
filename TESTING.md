@@ -11,4 +11,6 @@
 8. Open Support on Android and Windows. Confirm the six copy buttons each copy exactly the displayed address, including case and punctuation. Test long addresses at 320 pixels. Clipboard failures should leave the text selectable. No transfer or external web request is needed.
 9. Confirm the signed universal APK contains all three native libraries for each advertised ABI. Check 16 KB ELF segment alignment on both 64-bit architectures. Verify that downloads match the checksums in the release.
 
+10. Compile the installer and check its Persian display, icon scaling, prerequisite hints and finish options. Use an isolated Windows account to test shortcuts and uninstallation. For a file-only smoke test, compile with the Inno Setup preprocessor variable `TestRoot` pointing to an empty temporary directory. This uses a distinct test ID and skips OS integration. Verify installed payload bytes, reinstall, then uninstall and verify that unrelated files are preserved.
+
 A UI status event test alone does not establish that the VPN transports traffic. Run the device checks before a production rollout.

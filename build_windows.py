@@ -31,3 +31,12 @@ with tempfile.TemporaryDirectory() as temp:
  build('AmirWeb Tunnel',*refs,'/r:System.Web.Extensions.dll','/r:System.Security.dll',*resources,'/resource:'+str(key)+',release.reader',src/'Client.cs',src/'Session.cs')
 shutil.make_archive(str(out),'zip',out.parent,out.name)
 print(out)
+compiler=os.environ.get('AW_ISCC')
+if compiler:
+ installer=out.parent/'Windows-Setup'
+ installer.mkdir(exist_ok=True)
+ subprocess.run([compiler,'/Q','/DPayload='+str(out),'/O'+str(installer),src/'Installer.iss'],check=True)
+ setup=installer/'AmirWeb-Tunnel-1.2.0-Windows-x64-Setup.exe'
+ digest=hashlib.sha256(setup.read_bytes()).hexdigest()
+ (installer/(setup.name+'.sha256')).write_bytes((digest+'  '+setup.name+'\n').encode('ascii'))
+ print(setup,digest)
