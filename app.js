@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id),native=window.Native,desktop=!!window.chrome?.webview;
 const esc=s=>String(s??'').replace(/[<>"'&]/g,c=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[c]));
 const send=(op,fields={})=>{const message=JSON.stringify({op,...fields});if(native)native.post(message);else if(desktop)chrome.webview.postMessage(message)};
-const empty={items:[],current:'',color:'sea',design:'wave',apps:[],split:false};
+const empty={items:[],current:'',color:'gold',design:'flight',apps:[],split:false};
 let db={...empty},tab='home',state='down',secret='',active='',since=0,toastTimer,locked=null,imports=[],apps=[],draft=[],fav=false,sort=false,ping=new Map(),pending=new Set(),busy=false;
 const current=()=>db.items.find(x=>x.id===db.current);
 const save=()=>send('save',{data:JSON.stringify(db)});
@@ -13,20 +13,20 @@ function close(){if(busy)return;$('cover').hidden=true;$('inside').replaceChildr
 function back(){if(!$('cover').hidden)close();else if(tab!=='home')navigate('home');else send('background')}
 window.back=back;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(!$('cover').hidden||tab!=='home'))back();if(e.key==='Enter'&&e.target.id==='password')unlock()});
-function navigate(to){tab=to;$('shell').dataset.tab=to;document.querySelectorAll('main>section').forEach(x=>x.classList.toggle('visible',x.id===tab));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.do===to));window.scrollTo(0,0)}
+function navigate(to){tab=to;$('shell').dataset.tab=to;document.querySelectorAll('main>section').forEach(x=>x.classList.toggle('visible',x.id===tab));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.do===to));window.scrollTo(0,0);if(to==='servers'&&window.innerWidth>=820)$('query').focus({preventScroll:true})}
 function choice(a,i,t,s='',cls=''){return '<button class="choice '+cls+'" data-do="'+a+'"><span class="badge">'+icon(i)+'</span><span>'+esc(t)+'<small>'+esc(s)+'</small></span>'+icon('ChevronLeft',17)+'</button>'}
 function button(a,t,cls=''){return '<button class="btn '+cls+'" data-do="'+a+'">'+esc(t)+'</button>'}
 function theme(){
  document.documentElement.dataset.color=db.color;document.documentElement.dataset.design=db.design;
- let colors=[['sea','اقیانوس','#4af6ce','#198bff'],['violet','بنفش','#e5adff','#644dff'],['sunset','غروب','#ffca68','#fa4b93'],['day','روشن','#fff','#83c9e8']];
- modal('ظاهر برنامه','<p>رنگ‌بندی</p><div class="colors">'+colors.map(([k,n,c,d])=>'<button data-do="color" data-id="'+k+'" class="'+(db.color===k?'active':'')+'"><i style="background:linear-gradient(145deg,'+c+','+d+')"></i>'+n+'</button>').join('')+'</div><p>طرح صفحهٔ اتصال</p><div class="choices">'+[['wave','موج'],['orbit','مدار'],['calm','ساده']].map(([k,n])=>'<button data-do="design" data-id="'+k+'" class="'+(db.design===k?'active':'')+'">'+n+'</button>').join('')+'</div>'+button('close','انجام شد'));
+ let colors=[['gold','طلایی','#fff1b9','#b57419'],['platinum','پلاتین','#fff','#81858c'],['rose','رزگلد','#ffe5d9','#bc755c'],['bronze','برنزی','#ffd09b','#a75b29']];
+ modal('ظاهر برنامه','<p>رنگ‌بندی</p><div class="colors">'+colors.map(([k,n,c,d])=>'<button data-do="color" data-id="'+k+'" class="'+(db.color===k?'active':'')+'"><i style="background:linear-gradient(145deg,'+c+','+d+')"></i>'+n+'</button>').join('')+'</div><p>طرح صفحهٔ اتصال</p><div class="choices">'+[['flight','بال‌باز'],['portrait','نیم‌رخ'],['minimal','مینیمال']].map(([k,n])=>'<button data-do="design" data-id="'+k+'" class="'+(db.design===k?'active':'')+'">'+n+'</button>').join('')+'</div>'+button('close','انجام شد'));
 }
 function settings(){
- $('opts').innerHTML=choice('theme','Palette','ظاهر برنامه','رنگ و طرح دکمهٔ اتصال')+(desktop?choice('register','Link2','باز کردن فایل با AmirWeb','ثبت فرمت‌های .am و .amb و لینک amir:// در ویندوز'):choice('apps','AppWindow','انتخاب برنامه‌ها',db.split?'فقط '+db.apps.length.toLocaleString('fa')+' برنامه':'همهٔ برنامه‌ها'))+choice('import','FilePlus2','افزودن کانفیگ','فایل یا متن رمزگذاری‌شده')+choice('channel','Send','کانال تلگرام','@amir_webstudio')+choice('help','CircleHelp','راهنما و حریم خصوصی')+choice('clear','Trash2','حذف همهٔ کانفیگ‌ها','حذف از همین دستگاه','danger');
+ $('opts').innerHTML=choice('theme','Palette','ظاهر برنامه','رنگ فلز و طرح شاهین')+(desktop?choice('register','Link2','باز کردن فایل با AmirWeb','ثبت فرمت‌های .am و .amb و لینک amir:// در ویندوز'):choice('apps','AppWindow','انتخاب برنامه‌ها',db.split?'فقط '+db.apps.length.toLocaleString('fa')+' برنامه':'همهٔ برنامه‌ها'))+choice('import','FilePlus2','افزودن کانفیگ','فایل یا متن رمزگذاری‌شده')+choice('channel','Send','کانال تلگرام','@amir_webstudio')+choice('help','CircleHelp','راهنما و حریم خصوصی')+choice('clear','Trash2','حذف همهٔ کانفیگ‌ها','حذف از همین دستگاه','danger');
 }
 function card(x){
  let flag=x.name.match(/[\u{1F1E6}-\u{1F1FF}]{2}/u);
- return '<span class="badge '+(flag?'flag':'')+'">'+(flag?esc(flag[0]):icon(x.type==='OpenVPN'?'Globe2':'Zap'))+'</span><div class="copy"><strong dir="auto">'+esc(x.name)+'</strong><small dir="ltr">'+x.type+' &nbsp;·&nbsp; '+(x.tcp?'TCP':'UDP')+'</small></div>';
+ return '<span class="badge '+(flag?'flag':'')+'">'+(flag?esc(flag[0]):icon(x.type==='OpenVPN'?'Globe2':'Zap'))+'</span><div class="copy"><strong dir="auto">'+esc(x.name)+'</strong><small dir="ltr">'+esc(x.type)+' &nbsp;·&nbsp; '+(x.tcp?'TCP':'UDP')+'</small></div>';
 }
 const latency=id=>pending.has(id)?'…':ping.has(id)?(ping.get(id)>0?ping.get(id)+' ms':'N/A'):'—';
 function renderList(){
@@ -34,7 +34,8 @@ function renderList(){
  let items=db.items.filter(x=>(!fav||x.fav)&&(x.name+' '+x.type).toLowerCase().includes(q));
  if(sort)items.sort((a,b)=>(ping.get(a.id)>0?ping.get(a.id):999999)-(ping.get(b.id)>0?ping.get(b.id):999999));
  $('count').textContent=db.items.length.toLocaleString('fa');
- $('list').innerHTML=items.map(x=>'<div class="entry tile '+(x.id===db.current?'on':'')+'" data-id="'+x.id+'"><button class="lead" data-do="select">'+card(x)+'</button><span class="lat">'+latency(x.id)+'</span><button class="star '+(x.fav?'on':'')+'" data-do="star" title="نشان کردن">'+icon('Star')+'</button><button data-do="delete" title="حذف">'+icon('Trash2')+'</button></div>').join('')||'<div class="empty">'+icon(db.items.length?'Search':'Layers',36)+'<h3>'+(db.items.length?'موردی پیدا نشد':'هنوز سروری ندارید')+'</h3><p>'+(db.items.length?'عبارت جست‌وجو یا فیلترها را تغییر دهید.':'فایل یا لینک کانال را وارد کنید.')+'</p>'+(db.items.length?button('reset','پاک کردن فیلترها'):button('import','افزودن اولین کانفیگ'))+'</div>';
+ $('list').innerHTML=items.map(x=>'<div class="entry tile '+(x.id===db.current?'on':'')+'" data-id="'+esc(x.id)+'"><button class="lead" data-do="select">'+card(x)+'</button><span class="lat">'+latency(x.id)+'</span><button class="star '+(x.fav?'on':'')+'" data-do="star" title="نشان کردن">'+icon('Star')+'</button><button data-do="delete" title="حذف">'+icon('Trash2')+'</button></div>').join('')||'<div class="empty">'+icon(db.items.length?'Search':'RadioTower',36)+'<h3>'+(db.items.length?'موردی پیدا نشد':'هنوز سروری ندارید')+'</h3><p>'+(db.items.length?'عبارت جست‌وجو یا فیلترها را تغییر دهید.':'فایل یا لینک کانال را وارد کنید.')+'</p>'+(db.items.length?button('reset','پاک کردن فیلترها'):button('import','افزودن اولین کانفیگ'))+'</div>';
+ $('list').nextElementSibling.hidden=!items.length;
  $('pinger').disabled=!db.items.length||!!pending.size;
  $('lat').textContent=latency(db.current);
 }
@@ -42,10 +43,11 @@ function formatBytes(n){if(n==null)return '—';let i=Math.min(4,Math.floor(Math
 function tick(){let sec=since&&state==='up'?Math.max(0,Math.floor((Date.now()-since)/1000)):0;$('clock').textContent=[Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60].map(n=>(''+n).padStart(2,'0')).join(':')}
 function renderStatus(){
  $('shell').dataset.state=state;
- $('stateLabel').textContent=state==='up'?'متصل است':state==='wait'?'در حال اتصال…':'قطع است';
- $('actionHint').textContent=state==='up'?'برای قطع اتصال بزنید':state==='wait'?'برای لغو بزنید':current()?'برای اتصال بزنید':'یک کانفیگ اضافه کنید';
- $('current').innerHTML=(current()?card(current()):'<span class="badge">'+icon('Plus')+'</span><span class="copy"><strong>افزودن سرور</strong><small>فایل یا لینک کانال</small></span>')+icon('ChevronLeft');
- $('current').dataset.do=current()?'servers':'import';tick();
+ $('stateLabel').textContent=state==='up'?'اتصال برقرار است':state==='wait'?'در حال اتصال…':'اتصال قطع است';
+ $('actionHint').textContent=state==='up'?'قطع اتصال':state==='wait'?'لغو اتصال':current()?'اتصال':'افزودن کانفیگ';
+ $('power').querySelector('i').innerHTML=icon(state==='wait'?'X':state==='down'&&!current()?'Plus':'Power');
+ $('current').innerHTML=(current()?card(current()):'<span class="badge">'+icon('Send')+'</span><span class="copy"><strong>دریافت کانفیگ از کانال</strong><small dir="ltr">@amir_webstudio</small></span>')+icon('ChevronLeft',19);
+ $('current').dataset.do=current()?'servers':'channel';tick();
 }
 function render(){document.documentElement.dataset.color=db.color;document.documentElement.dataset.design=db.design;settings();renderList();renderStatus()}
 function status(m){
@@ -152,7 +154,10 @@ document.addEventListener('click',e=>{
 function receive(m){
  if(typeof m==='string')m=JSON.parse(m);
  switch(m.op){
- case 'ready':secret=m.secret;if(m.data)db={...empty,...JSON.parse(m.data)};render();nextImport();break;
+ case 'ready':secret=m.secret;if(m.data)db={...empty,...JSON.parse(m.data)};
+ if(!['gold','platinum','rose','bronze'].includes(db.color))db.color='gold';
+ if(!['flight','portrait','minimal'].includes(db.design))db.design='flight';
+ render();nextImport();break;
  case 'import':addImport(m.data);break;
  case 'notice':toast(m.text);break;
  case 'status':status(m);break;
@@ -164,5 +169,4 @@ window.receive=receive;
 if(desktop)chrome.webview.addEventListener('message',e=>receive(e.data));
 $('query').oninput=renderList;
 document.querySelectorAll('[data-icon]').forEach(x=>x.innerHTML=icon(x.dataset.icon));
-$('waves').innerHTML='<defs><linearGradient id="tide"><stop stop-color="var(--a)"/><stop offset=".49" stop-color="var(--a)" stop-opacity=".04"/><stop offset="1" stop-color="var(--b)"/></linearGradient></defs>'+Array.from({length:34},(_,i)=>'<path d="M-5 '+(92+i*2.35)+' C 92 '+(12+i*4.8)+' 120 '+(226-i*2.5)+' 260 '+(133-i)+' S 433 '+(26+i*5.7)+' 545 '+(104+i*1.8)+'" stroke="url(#tide)" fill="none" stroke-width=".92" opacity="'+(.25+i/100)+'"/>').join('');
 setInterval(tick,1000);navigate('home');render();send('ready');

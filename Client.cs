@@ -45,7 +45,7 @@ namespace AmirWeb {
   }
   Client(string[] args){
    Text="AmirWeb Tunnel";Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
-   BackColor=Color.FromArgb(7,15,30);StartPosition=FormStartPosition.CenterScreen;
+   BackColor=Color.FromArgb(5,5,5);StartPosition=FormStartPosition.CenterScreen;
    ClientSize=new Size(1110,790);MinimumSize=new Size(375,580);
    Size=new Size(Math.Min(Width,Screen.PrimaryScreen.WorkingArea.Width),Math.Min(Height,Screen.PrimaryScreen.WorkingArea.Height));
    web.Dock=DockStyle.Fill;web.DefaultBackgroundColor=BackColor;Controls.Add(web);
@@ -68,7 +68,7 @@ namespace AmirWeb {
        string n=uri.Substring(origin.Length);
        if(System.Text.RegularExpressions.Regex.IsMatch(n,@"^[a-z0-9._-]+$")){
         body=Assembly.GetExecutingAssembly().GetManifestResourceStream("ui."+n);
-        mime=n.EndsWith(".js")?"application/javascript":n.EndsWith(".css")?"text/css":n.EndsWith(".svg")?"image/svg+xml":n.EndsWith(".woff2")?"font/woff2":"text/html";
+        mime=n.EndsWith(".js")?"application/javascript":n.EndsWith(".css")?"text/css":n.EndsWith(".svg")?"image/svg+xml":n.EndsWith(".webp")?"image/webp":n.EndsWith(".woff2")?"font/woff2":"text/html";
        }
       }
       e.Response=env.CreateWebResourceResponse(body??new MemoryStream(),body==null?404:200,body==null?"Missing":"OK","Content-Type: "+mime+"\r\nCache-Control: no-store");

@@ -7,7 +7,7 @@ A Persian, right-to-left VPN client for Android and Windows. The client imports 
 - Android VPN service with embedded OpenVPN and WireGuard engines, a foreground notification, and optional per-app inclusion for launchable apps
 - Windows 10/11 x64 desktop client using the official installed engines and a separate connection helper that requests elevation
 - Local file picker, incoming files, password-protected imports, signed text links, favorites, search, bulk latency checks, individual and bulk deletion
-- Four color themes and three connection layouts, with a connection banner after OpenVPN reports CONNECTED or WireGuard reports a handshake
+- Black and gold falcon artwork with platinum, rose gold and bronze themes and three connection layouts, with a connection banner after OpenVPN reports CONNECTED or WireGuard reports a handshake
 - Android Keystore and Windows DPAPI for local storage. No analytics, cloud sync or subscription server
 
 ## Use

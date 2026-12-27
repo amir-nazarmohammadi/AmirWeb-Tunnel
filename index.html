@@ -1,21 +1,52 @@
-<!doctype html><html dir="rtl" lang="fa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>AmirWeb Tunnel</title><link rel="stylesheet" href="style.css"></head>
+<!doctype html>
+<html dir="rtl" lang="fa"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>AmirWeb Tunnel</title><link rel="stylesheet" href="style.css">
+</head>
 <body><div id="shell">
-<header><div class="brand" dir="ltr"><img src="mark.svg"><span>AmirWeb <em>Tunnel</em></span></div><div class="tools"><button data-do="theme" title="ظاهر برنامه" data-icon="Palette"></button><button class="add" data-do="import" title="افزودن کانفیگ" data-icon="Plus"></button></div></header>
-<main><section id="home"><div class="stage">
-<div class="status" id="status"><i></i><b id="stateLabel">قطع است</b></div>
-<div class="switch"><svg id="waves" viewBox="0 0 540 240" preserveAspectRatio="none" aria-hidden="true"></svg><div class="dial"><div class="ticks"></div><div class="halo"></div><button id="power" data-do="power" aria-label="اتصال یا قطع"><span data-icon="Power"></span></button></div></div>
-<h1 id="actionHint">برای شروع یک کانفیگ اضافه کنید</h1><div id="clock" dir="ltr">00:00:00</div>
-<div class="metrics"><div><span><i data-icon="ArrowDown"></i>دریافت</span><b id="rx">—</b></div><div><span><i data-icon="ArrowUp"></i>ارسال</span><b id="tx">—</b></div><div><span><i data-icon="Activity"></i>پینگ</span><b id="lat">—</b></div></div></div>
-<div class="subtitle">سرور انتخابی</div><button class="tile selected" id="current" data-do="servers"></button>
-<button class="promo" data-do="channel"><i data-icon="Send"></i><div>دریافت کانفیگ از کانال <bdi dir="ltr">@amir_webstudio</bdi></div><i data-icon="ChevronLeft"></i></button>
-</section>
-<section id="servers"><div class="between"><h2>سرورها <small id="count"></small></h2><button class="link" data-do="ping" id="pinger"><i data-icon="Activity"></i>پینگ همه</button></div>
-<div class="filters"><label><i data-icon="Search"></i><input id="query" placeholder="جست‌وجوی سرور" autocomplete="off"></label><button data-do="fav" title="علاقه‌مندی‌ها" data-icon="Star"></button><button data-do="sort" title="مرتب‌سازی با پینگ" data-icon="ArrowUpDown"></button></div>
-<div id="list"></div></section>
-<section id="settings"><h2>تنظیمات</h2><div id="opts"></div>
-<div class="about" dir="ltr"><img src="mark.svg"><strong>AmirWeb Tunnel</strong> 1.0.0</div></section>
-</main><nav><button data-do="home"><i data-icon="Power"></i>اتصال</button><button data-do="servers"><i data-icon="Server"></i>سرورها</button><button data-do="settings"><i data-icon="Settings"></i>تنظیمات</button></nav>
+<header dir="ltr">
+<div class="brand"><img alt="" src="mark.svg"><span>AmirWeb<em>TUNNEL</em></span></div>
+<div class="tools"><button data-do="theme" title="ظاهر برنامه" aria-label="ظاهر برنامه" data-icon="Palette"></button><button class="add" data-do="import" title="افزودن کانفیگ" aria-label="افزودن کانفیگ" data-icon="Plus"></button></div>
+</header>
+<main>
+<section id="home">
+<div class="visual"><div class="flight"></div></div>
+<div class="readout">
+<div id="status" role="status"><span></span><b id="stateLabel"></b><span></span></div>
+<div id="clock" dir="ltr">00:00:00</div>
 </div>
-<div id="cover" hidden><div id="sheet" role="dialog" aria-modal="true"><div class="between"><h2 id="title"></h2><button data-do="close" data-icon="X" aria-label="بستن"></button></div><div id="inside"></div></div></div>
+<div class="controls">
+<button id="current" data-do="servers"></button>
+<button id="power" class="btn" data-do="power"><i data-icon="Power"></i><span id="actionHint"></span></button>
+</div>
+<div class="metrics">
+<div><span><i data-icon="ArrowDownLeft"></i>دریافت</span><b id="rx">—</b></div>
+<div><span><i data-icon="ArrowUpRight"></i>ارسال</span><b id="tx">—</b></div>
+<div><span><i data-icon="SignalHigh"></i>پینگ</span><b id="lat">—</b></div>
+</div>
+</section>
+<section id="servers">
+<div class="between"><h2>سرورها <small id="count"></small></h2><button class="link" data-do="ping" id="pinger"><i data-icon="Activity"></i>پینگ همه</button></div>
+<div class="filters"><label><i data-icon="Search"></i><input id="query" placeholder="جست‌وجوی سرور" autocomplete="off"></label><button data-do="fav" title="نشان‌شده‌ها" aria-label="نشان‌شده‌ها" data-icon="Star"></button><button data-do="sort" title="مرتب‌سازی با پینگ" aria-label="مرتب‌سازی با پینگ" data-icon="ArrowUpDown"></button></div>
+<div id="list"></div>
+<button class="new" data-do="import"><i data-icon="Plus"></i>افزودن کانفیگ</button>
+</section>
+<section id="settings">
+<div class="between"><h2>تنظیمات</h2><i data-icon="SlidersHorizontal"></i></div>
+<div id="opts"></div>
+<div class="about" dir="ltr"><img src="mark.svg" alt=""><div>AmirWeb Tunnel<small>VERSION 1.1.0</small></div></div>
+</section>
+</main>
+<nav>
+<button data-do="home"><i data-icon="House"></i>خانه</button>
+<button data-do="servers"><i data-icon="Server"></i>سرورها</button>
+<button data-do="settings"><i data-icon="Settings"></i>تنظیمات</button>
+<button data-do="channel"><i data-icon="Send"></i>کانال</button>
+</nav>
+</div>
+<div id="cover" hidden><div id="sheet" role="dialog" aria-modal="true" aria-labelledby="title"><div class="between"><h2 id="title"></h2><button data-do="close" data-icon="X" aria-label="بستن"></button></div><div id="inside"></div></div></div>
 <div id="toast" role="status" hidden></div>
-<script src="pako.min.js"></script><script src="icons.js"></script><script src="publisher.js"></script><script src="codec.js"></script><script src="app.js"></script></body></html>
+<script src="pako.min.js"></script><script src="icons.js"></script><script src="publisher.js"></script><script src="codec.js"></script><script src="app.js"></script>
+</body></html>

@@ -16,6 +16,7 @@ layout={'.gitignore': '.gitignore',
         'Vazirmatn.txt': 'licenses/Vazirmatn.txt',
         'app.js': 'ui/app.js',
         'codec.js': 'ui/codec.js',
+        'flight.webp': 'ui/flight.webp',
         'icons.js': 'ui/icons.js',
         'index.html': 'ui/index.html',
         'mark.svg': 'ui/mark.svg',
@@ -42,6 +43,7 @@ if len(sys.argv)!=2 or sys.argv[1] not in ('android','windows'):
  raise SystemExit('Usage: python build.py android|windows')
 with tempfile.TemporaryDirectory() as work:
  for source,name in layout.items():
+  if name=='.gitignore':continue
   output=Path(work)/name
   output.parent.mkdir(exist_ok=True,parents=True)
   shutil.copyfile(root/source,output)

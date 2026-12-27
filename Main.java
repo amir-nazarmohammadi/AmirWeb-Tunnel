@@ -36,7 +36,7 @@ public final class Main extends Activity {
  void notice(String t){emit(obj("op","notice","text",t));}
  protected void onCreate(Bundle b){
   super.onCreate(b);active=this;
-  web=new WebView(this);web.setBackgroundColor(0xff070f1e);setContentView(web);
+  web=new WebView(this);web.setBackgroundColor(0xff050505);setContentView(web);
   WebSettings w=web.getSettings();w.setJavaScriptEnabled(true);w.setAllowContentAccess(false);w.setAllowFileAccess(false);
   w.setDomStorageEnabled(false);w.setCacheMode(WebSettings.LOAD_NO_CACHE);w.setSaveFormData(false);
   web.addJavascriptInterface(new Bridge(),"Native");
@@ -47,7 +47,7 @@ public final class Main extends Activity {
     if(u.startsWith(ORIGIN)){
      String n=u.substring(ORIGIN.length());
      if(n.matches("[a-z0-9._-]+")&&!n.contains("..")){
-      String mime=n.endsWith(".js")?"application/javascript":n.endsWith(".css")?"text/css":n.endsWith(".svg")?"image/svg+xml":n.endsWith(".woff2")?"font/woff2":"text/html";
+      String mime=n.endsWith(".js")?"application/javascript":n.endsWith(".css")?"text/css":n.endsWith(".svg")?"image/svg+xml":n.endsWith(".webp")?"image/webp":n.endsWith(".woff2")?"font/woff2":"text/html";
       try{return new WebResourceResponse(mime,"UTF-8",getAssets().open(n));}catch(Exception ignored){}
      }
     }
