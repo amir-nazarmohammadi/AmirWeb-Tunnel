@@ -33,10 +33,19 @@ shutil.make_archive(str(out),'zip',out.parent,out.name)
 print(out)
 compiler=os.environ.get('AW_ISCC')
 if compiler:
- installer=out.parent/'Windows-Setup'
+ installer=out.parent/'Windows-Full'
+ prereqs=Path(os.environ.get('AW_PREREQS',cache/'prereqs')).resolve()
+ expected={'OpenVPN-2.7.10-I001-amd64.msi': '77B20C83628280422CA04D8979FF61E5871592283231B258EEC63AFD1E8F3BC3',
+           'wireguard-amd64-1.1.1.msi': '7BFED60AD61B785C914B38B61555A975488E1D3EC472DBFB2FCDF498FCA75242',
+           'MicrosoftEdgeWebview2Setup.exe': '63E5BF691A7EF836950A28AB98DCA63A0572BDADABE15A69588E61CF7F1812A1',
+           'ndp48-web.exe': '0BBA3094588C4BFEC301939985222A20B340BF03431563DEC8B2B4478B06FFFA'}
+ for name,digest in expected.items():
+  path=prereqs/name
+  if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest().upper()!=digest:
+   raise SystemExit('Missing or changed prerequisite: '+name+'. See Components.txt. Check the vendor signature before updating the hash pins.')
  installer.mkdir(exist_ok=True)
- subprocess.run([compiler,'/Q','/DPayload='+str(out),'/O'+str(installer),src/'Installer.iss'],check=True)
- setup=installer/'AmirWeb-Tunnel-1.2.0-Windows-x64-Setup.exe'
+ subprocess.run([compiler,'/Q','/DPayload='+str(out),'/DPrereqs='+str(prereqs),'/O'+str(installer),src/'Installer.iss'],check=True)
+ setup=installer/'AmirWeb-Tunnel-1.2.0-Windows-x64-Full.exe'
  digest=hashlib.sha256(setup.read_bytes()).hexdigest()
  (installer/(setup.name+'.sha256')).write_bytes((digest+'  '+setup.name+'\n').encode('ascii'))
  print(setup,digest)

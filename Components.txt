@@ -1,0 +1,70 @@
+AmirWeb Tunnel for Windows — Full installer, x64, 1.2.0 (build 2)
+
+The installer includes the following unmodified vendor packages as separate
+prerequisites. It installs missing components after the user chooses Install.
+OpenVPN and WireGuard are system components. Removing the AmirWeb client
+does not remove them, change VPN profiles, or uninstall Microsoft runtimes.
+
+OpenVPN Community, 2.7.10-I001, x64 (OpenVPN Inc.)
+Source archives and build recipes
+https://swupdate.openvpn.org/community/releases/openvpn-2.7.10.tar.gz
+https://github.com/OpenVPN/openvpn-build
+https://github.com/OpenVPN/tap-windows6
+https://github.com/OpenVPN/ovpn-dco-win
+The OpenVPN software and driver notices are supplied with the official
+distribution. See also LICENSE.txt for the GNU GPL version 2.
+
+WireGuard for Windows 1.1.1 (WireGuard LLC)
+https://github.com/WireGuard/wireguard-windows/tree/v1.1.1
+https://www.wireguard.com/install/
+WireGuard components retain their respective licenses.
+
+Microsoft Edge WebView2 Evergreen Bootstrapper and .NET Framework 4.8
+Web Installer, distributed separately under Microsoft's terms.
+https://developer.microsoft.com/microsoft-edge/webview2/
+https://dotnet.microsoft.com/download/dotnet-framework/net48
+Both web installers require internet access if their runtime is missing.
+
+Build inputs for the unified setup
+Place these signed files in AW_PREREQS or the prereqs folder in AW_CACHE.
+Vendor downloads may change. Check the version, vendor signature and SHA-256
+before changing the pins in the build script and Installer.iss.
+
+OpenVPN-2.7.10-I001-amd64.msi
+https://swupdate.openvpn.org/community/releases/OpenVPN-2.7.10-I001-amd64.msi
+SHA-256 77B20C83628280422CA04D8979FF61E5871592283231B258EEC63AFD1E8F3BC3
+
+wireguard-amd64-1.1.1.msi
+https://download.wireguard.com/windows-client/wireguard-amd64-1.1.1.msi
+SHA-256 7BFED60AD61B785C914B38B61555A975488E1D3EC472DBFB2FCDF498FCA75242
+
+MicrosoftEdgeWebview2Setup.exe
+https://go.microsoft.com/fwlink/p/?LinkId=2124703
+SHA-256 63E5BF691A7EF836950A28AB98DCA63A0572BDADABE15A69588E61CF7F1812A1
+
+ndp48-web.exe
+https://go.microsoft.com/fwlink/?LinkId=2085155
+SHA-256 0BBA3094588C4BFEC301939985222A20B340BF03431563DEC8B2B4478B06FFFA
+
+WireGuard for Windows license
+
+
+Copyright (C) 2018-2026 WireGuard LLC. All Rights Reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the "Software"),
+to deal in the Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.

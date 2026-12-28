@@ -2,9 +2,13 @@
 
 ### دانلود نسخهٔ ۱٫۲٫۰
 
-[اندروید ۸ به بالا · APK یونیورسال](https://github.com/amir-nazarmohammadi/AmirWeb-Tunnel/releases/download/v1.2.0/AmirWeb-Tunnel-1.2.0-universal.apk) · [نصب ویندوز ۱۰ و ۱۱ · EXE](https://github.com/amir-nazarmohammadi/AmirWeb-Tunnel/releases/download/v1.2.0/AmirWeb-Tunnel-1.2.0-Windows-x64-Setup.exe) · [نسخهٔ بدون نصب · ZIP](https://github.com/amir-nazarmohammadi/AmirWeb-Tunnel/releases/download/v1.2.0/AmirWeb-Tunnel-1.2.0-Windows-x64.zip) · [راهنمای نصب و فایل‌های انتشار](https://github.com/amir-nazarmohammadi/AmirWeb-Tunnel/releases/latest)
+[اندروید ۸ به بالا · APK یونیورسال](https://github.com/amir-nazarmohammadi/AmirWeb-Tunnel/releases/download/v1.2.0/AmirWeb-Tunnel-1.2.0-universal.apk) · [نصب کامل ویندوز ۱۰ و ۱۱ · Full EXE](https://github.com/amir-nazarmohammadi/AmirWeb-Tunnel/releases/download/v1.2.0/AmirWeb-Tunnel-1.2.0-Windows-x64-Full.exe) · [نسخهٔ بدون نصب · ZIP](https://github.com/amir-nazarmohammadi/AmirWeb-Tunnel/releases/download/v1.2.0/AmirWeb-Tunnel-1.2.0-Windows-x64.zip) · [راهنمای نصب و فایل‌های انتشار](https://github.com/amir-nazarmohammadi/AmirWeb-Tunnel/releases/latest)
 
-هر دو نسخه رایگان‌اند. در ویندوز ۶۴ بیتی، فایل Setup.exe را اجرا کنید و «نصب» را بزنید. برنامه در منوی شروع قرار می‌گیرد. نصب‌کننده وضعیت WebView2 و موتورهای رسمی OpenVPN و WireGuard را نشان می‌دهد. برای اتصال، موتور متناسب با کانفیگ را جداگانه نصب کنید. در اندروید هر دو موتور داخل یک فایل نصب قرار دارند.
+هر دو نسخه رایگان‌اند. در ویندوز ۱۰ و ۱۱ با معماری x64، فایل **Full.exe** را اجرا کنید. اگر قبلاً نسخهٔ ساده را نصب کرده‌اید، برنامه را ببندید و همین فایل را روی نسخهٔ فعلی نصب کنید. کانفیگ‌های فعلی حفظ می‌شوند.
+
+بسته‌های رسمی OpenVPN و WireGuard داخل فایل Full هستند. نصب‌کننده در صورت نیاز آن‌ها را نصب می‌کند. برای نصب درایورها، ویندوز ممکن است مجوز مدیر بخواهد. اگر WebView2 یا ‎.NET Framework 4.8 نصب نباشد، برای دریافت آن از مایکروسافت به اینترنت نیاز دارید. در صورت درخواست، قبل از اتصال ویندوز را دوباره راه‌اندازی کنید.
+
+نسخهٔ قدیمی Setup.exe و نسخهٔ ZIP پیش‌نیازها را نصب نمی‌کنند. در اندروید هر دو موتور داخل یک فایل APK قرار دارند.
 
 در تنظیمات اندروید، «تونل برنامه‌ها» را باز کنید و یکی از سه حالت «همه»، «فقط برنامه‌های انتخابی» یا «همه به‌جز برنامه‌های انتخابی» را انتخاب کنید. تغییرات پس از اتصال مجدد اعمال می‌شوند. اگر اندروید دسترسی به شبکه بدون VPN را مسدود کرده باشد، برنامه‌های خارج از تونل ممکن است اینترنت نداشته باشند.
 
@@ -15,7 +19,7 @@ A Persian, right-to-left VPN client for Android and Windows. The client imports 
 ## Features
 
 - Android VPN service with embedded OpenVPN and WireGuard engines, a foreground notification, and independent inclusion and exclusion lists for launchable apps. A single APK includes arm64-v8a, armeabi-v7a, x86_64 and x86 libraries
-- Windows 10/11 x64 desktop client using the official installed engines and a separate connection helper that requests elevation
+- Windows 10/11 x64 desktop client with a Full installer that provisions the official VPN engines and a connection helper that requests elevation
 - Optional support page with one-click address copying for six networks. No payment is needed to use the app. The Telegram shortcut remains in Settings.
 - Local file picker, incoming files, password-protected imports, signed text links, favorites, search, bulk latency checks, individual and bulk deletion
 - Black and gold falcon artwork with platinum, rose gold and bronze themes and three connection layouts, with a connection banner after OpenVPN reports CONNECTED or WireGuard reports a handshake
@@ -25,13 +29,15 @@ A Persian, right-to-left VPN client for Android and Windows. The client imports 
 
 On Android, open a package from a file manager or share it to the app. File associations depend on the originating app and MIME type. The + menu also accepts files and pasted links. Use a current Android System WebView. Android 8 (API 26) is the minimum SDK.
 
-On Windows 10/11 x64, run the [Persian installer](https://github.com/amir-nazarmohammadi/AmirWeb-Tunnel/releases/download/v1.2.0/AmirWeb-Tunnel-1.2.0-Windows-x64-Setup.exe). It installs the application for your account, creates a Start menu entry and offers a desktop shortcut. Uninstall through Windows Settings to remove the program while retaining local profiles. The installer is unsigned. Compare its SHA-256 with the [published checksum](https://github.com/amir-nazarmohammadi/AmirWeb-Tunnel/releases/download/v1.2.0/AmirWeb-Tunnel-1.2.0-Windows-x64-Setup.exe.sha256). For portable use, extract the ZIP and run AmirWeb Tunnel.exe. Both packages require .NET Framework 4.8. Install Microsoft Edge WebView2 Runtime and the corresponding official [OpenVPN Community](https://openvpn.net/community-downloads/) or [WireGuard](https://www.wireguard.com/install/) client in its default Program Files directory. The optional file and URL handlers can be registered in Settings. Existing defaults can still take priority. Windows uses the routes defined by the VPN profile and server. Per-app selection is Android only.
+On Windows 10/11 x64, close the app and run the [Full installer](https://github.com/amir-nazarmohammadi/AmirWeb-Tunnel/releases/download/v1.2.0/AmirWeb-Tunnel-1.2.0-Windows-x64-Full.exe). It also upgrades the basic installation in place. The outer EXE is unsigned. Compare its SHA-256 with the [published checksum](https://github.com/amir-nazarmohammadi/AmirWeb-Tunnel/releases/download/v1.2.0/AmirWeb-Tunnel-1.2.0-Windows-x64-Full.exe.sha256). The unmodified, vendor-signed OpenVPN and WireGuard packages are bundled. Setup checks the default Program Files paths and installs missing engines using Windows Installer. Approve the Windows administrator prompts for the drivers. Setup includes the Microsoft web installers for .NET Framework 4.8 and WebView2. Internet access is needed for either missing runtime. Restart Windows if requested.
+
+The client installs for your account with a Start menu entry and an optional desktop shortcut. Uninstalling via Windows Settings retains local profiles and shared components. The older Setup EXE and the portable ZIP require the runtimes and the appropriate engine to be installed already. For portable use, extract the ZIP and run AmirWeb Tunnel.exe. The optional file and URL handlers can be registered in Settings. Existing defaults can still take priority. Windows uses the routes defined by the VPN profile and server. Per-app selection is Android only.
 
 OpenVPN for Android uses a full-device default route for each address family it receives, scoped to selected apps when configured. If no DNS server is provided, Android OpenVPN uses Cloudflare DNS inside the tunnel. WireGuard respects the supplied AllowedIPs and DNS. Idle peers may need traffic from an included app before the first handshake. Latency checks use a TCP connection or ICMP reachability and are separate from VPN authentication. An unavailable measurement is not a connection verdict.
 
 ## Building the Windows installer
 
-For an EXE installer alongside the portable ZIP, set the optional environment variable `AW_ISCC` to the absolute path of [Inno Setup 7](https://jrsoftware.org/inno-setup/downloads) ISCC.exe before running the Windows build. The setup script uses an explicit file list. Its output and checksum are in `AW_OUTPUT/Windows-Setup`. VPN engines and the WebView2 runtime are separate vendor downloads. Setup presents links if needed.
+For the Full installer alongside the portable ZIP, set `AW_ISCC` to the absolute path of [Inno Setup 7](https://jrsoftware.org/inno-setup/downloads) ISCC.exe. Put the four original vendor packages listed in `Components.txt` in `AW_CACHE/prereqs` or set `AW_PREREQS` to their directory. The file names and SHA-256 values must match. Vendor bootstrapper downloads may change. Verify the vendor signatures before updating both the Windows build script and Installer.iss. The Windows build writes the installer and its checksum to `AW_OUTPUT/Windows-Full`. Without `AW_ISCC` it builds only the portable client.
 
 ## Build from source
 
