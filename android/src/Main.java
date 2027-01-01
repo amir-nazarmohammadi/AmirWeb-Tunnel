@@ -15,15 +15,16 @@ import java.nio.charset.StandardCharsets;
 import java.security.KeyStore;
 import javax.crypto.*;
 import javax.crypto.spec.GCMParameterSpec;
+import javax.crypto.spec.SecretKeySpec;
 import org.json.*;
 
 public final class Main extends Activity {
  static final String ORIGIN="https://tunnel.invalid/";
- static final ExecutorService store=Executors.newSingleThreadExecutor(), probes=Executors.newFixedThreadPool(5);
+ static final ExecutorService store=Executors.newSingleThreadExecutor();
  static volatile Main active;
- static volatile JSONObject request;
+ static volatile JSONObject request, pingRequest;
  WebView web;
- boolean ready=false,failed=false;
+ volatile boolean ready=false,failed=false;
  final Queue<Intent> queue=new ArrayDeque<>();
  JSONObject pending;
  static JSONObject obj(Object... fields){
@@ -88,26 +89,75 @@ public final class Main extends Activity {
   gen.init(new KeyGenParameterSpec.Builder(name,KeyProperties.PURPOSE_ENCRYPT|KeyProperties.PURPOSE_DECRYPT).setKeySize(256).setBlockModes("GCM").setEncryptionPaddings("NoPadding").build());
   return gen.generateKey();
  }
- AtomicFile vault(){return new AtomicFile(new File(getNoBackupFilesDir(),"vault"));}
- void save(String s){
-  AtomicFile a=vault();FileOutputStream stream=null;
+ AtomicFile vault(String name){return new AtomicFile(new File(getNoBackupFilesDir(),name));}
+ // AndroidKeyStore only wraps a small per-write key. Bulk encryption runs in
+ // the standard provider so large lists do not hit device keymaster limits.
+ byte[] encrypt(String data)throws Exception{
+  KeyGenerator gen=KeyGenerator.getInstance("AES");gen.init(256);
+  SecretKey key=gen.generateKey();
+  Cipher wrap=Cipher.getInstance("AES/GCM/NoPadding");wrap.init(Cipher.ENCRYPT_MODE,deviceKey());
+  Cipher enc=Cipher.getInstance("AES/GCM/NoPadding");enc.init(Cipher.ENCRYPT_MODE,key);
+  ByteArrayOutputStream o=new ByteArrayOutputStream();
+  o.write(new byte[]{65,87,86,50});o.write(wrap.getIV());o.write(wrap.doFinal(key.getEncoded()));
+  o.write(enc.getIV());o.write(enc.doFinal(data.getBytes(StandardCharsets.UTF_8)));return o.toByteArray();
+ }
+ String decode(byte[] b)throws Exception{
+  SecretKey key=deviceKey();int offset=0;
+  if(b.length>=92&&b[0]==65&&b[1]==87&&b[2]==86&&b[3]==50){
+   Cipher wrap=Cipher.getInstance("AES/GCM/NoPadding");
+   wrap.init(Cipher.DECRYPT_MODE,key,new GCMParameterSpec(128,b,4,12));
+   key=new SecretKeySpec(wrap.doFinal(b,16,48),"AES");offset=64;
+  }
+  Cipher c=Cipher.getInstance("AES/GCM/NoPadding");
+  c.init(Cipher.DECRYPT_MODE,key,new GCMParameterSpec(128,b,offset,12));
+  String s=new String(c.doFinal(b,offset+12,b.length-offset-12),StandardCharsets.UTF_8);
+  new JSONObject(s).getJSONArray("items");return s;
+ }
+ void commit(AtomicFile a,byte[] blob)throws Exception{
+  FileOutputStream stream=a.startWrite();
+  try{stream.write(blob);stream.getFD().sync();a.finishWrite(stream);}
+  catch(Exception e){a.failWrite(stream);throw e;}
+  if(!Arrays.equals(blob,a.readFully()))throw new IOException();
+ }
+ void save(String s,int seq){
+  boolean ok=false;
   try{
    if(failed)throw new IOException();
-   Cipher c=Cipher.getInstance("AES/GCM/NoPadding");c.init(Cipher.ENCRYPT_MODE,deviceKey());
-   byte[] out=c.doFinal(s.getBytes(StandardCharsets.UTF_8));stream=a.startWrite();stream.write(c.getIV());stream.write(out);a.finishWrite(stream);
-  }catch(Exception e){if(stream!=null)a.failWrite(stream);notice("ذخیرهٔ امن انجام نشد.");}
+   byte[] blob=encrypt(s);
+   if(!decode(blob).equals(s))throw new IOException();
+   commit(vault("vault"),blob);ok=true;
+   try{commit(vault("vault.recovery"),blob);}catch(Exception e){notice("نسخهٔ بازیابی به‌روز نشد.");}
+  }catch(Exception e){notice("ذخیرهٔ امن انجام نشد.");}
+  emit(obj("op","saved","seq",seq,"ok",ok));
  }
+ boolean exists(AtomicFile file){return file.getBaseFile().exists()||new File(file.getBaseFile()+".bak").exists();}
  void load(){
-  String data="";
-  try{AtomicFile a=vault();if(a.getBaseFile().exists()){
-   byte[] blob=a.readFully();Cipher c=Cipher.getInstance("AES/GCM/NoPadding");
-   c.init(Cipher.DECRYPT_MODE,deviceKey(),new GCMParameterSpec(128,blob,0,12));
-   data=new String(c.doFinal(blob,12,blob.length-12),StandardCharsets.UTF_8);
-  }}catch(Exception e){failed=true;}
-  final String value=data;
-  runOnUiThread(()->{ready=true;emit(obj("op","ready","secret",ReaderKey.VALUE,"data",value));emit(Engine.last);
+  String data="";boolean recovered=false;
+  AtomicFile a=vault("vault"),b=vault("vault.recovery");
+  if(exists(a)||exists(b)){
+   try{data=decode(a.readFully());}
+   catch(Exception e){try{byte[] copy=b.readFully();data=decode(copy);recovered=true;try{commit(a,copy);}catch(Exception ignored){}}catch(Exception ignored){failed=true;}}
+  }
+  final String value=data;final boolean restored=recovered;
+  runOnUiThread(()->{
+   if(isDestroyed()||active!=this)return;
+   ready=true;boolean cat=getPackageManager().getComponentEnabledSetting(alias("Cheetah"))==PackageManager.COMPONENT_ENABLED_STATE_ENABLED;
+   emit(obj("op","ready","secret",ReaderKey.VALUE,"data",value,"damaged",failed,"launcher",cat?"cheetah":"falcon"));emit(Engine.last);
    if(failed)notice("حافظهٔ رمزگذاری‌شده باز نشد. ذخیره غیرفعال است.");
+   else if(restored)notice("فهرست از نسخهٔ بازیابی همین دستگاه خوانده شد.");
    while(!queue.isEmpty())incoming(queue.poll());});
+ }
+ ComponentName alias(String n){return new ComponentName(this,getPackageName()+"."+n);}
+ void launcher(boolean cat){
+  PackageManager pm=getPackageManager();
+  pm.setComponentEnabledSetting(alias(cat?"Cheetah":"Falcon"),PackageManager.COMPONENT_ENABLED_STATE_ENABLED,PackageManager.DONT_KILL_APP);
+  pm.setComponentEnabledSetting(alias(cat?"Falcon":"Cheetah"),PackageManager.COMPONENT_ENABLED_STATE_DISABLED,PackageManager.DONT_KILL_APP);
+  emit(obj("op","launcher","value",cat?"cheetah":"falcon"));
+ }
+ void bars(boolean day){
+  getWindow().setStatusBarColor(day?0xfffaf8f3:0xff050505);
+  getWindow().setNavigationBarColor(day?0xffffffff:0xff0b0b0b);
+  getWindow().getDecorView().setSystemUiVisibility(day?android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR:0);
  }
  void apps(){
   Intent i=new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER);PackageManager pm=getPackageManager();
@@ -116,26 +166,19 @@ public final class Main extends Activity {
   for(ResolveInfo n:list){String id=n.activityInfo.packageName;if(ids.add(id)&&!id.equals(getPackageName()))ar.put(obj("id",id,"name",n.loadLabel(pm).toString()));}
   emit(obj("op","apps","items",ar));
  }
- void probe(JSONObject r){
-  long ms=-1;
-  try{InetAddress host=InetAddress.getByName(r.getString("host"));long t=SystemClock.elapsedRealtime();
-   if(r.getBoolean("tcp")){try(Socket s=new Socket()){s.connect(new InetSocketAddress(host,r.getInt("port")),2400);}}
-   else if(!host.isReachable(2400))throw new IOException();
-   ms=Math.max(1,SystemClock.elapsedRealtime()-t);
-  }catch(Exception ignored){}
-  emit(obj("op","pong","id",r.optString("id"),"ms",ms));
- }
  void begin(){
   if(pending==null)return;
+  try{
   Intent ask=VpnService.prepare(this);
   if(ask!=null){startActivityForResult(ask,2);return;}
   request=pending;pending=null;
   startForegroundService(new Intent(this,Engine.class).setAction("start"));
+  }catch(Exception e){pending=request=null;emit(obj("op","status","state","down","error","شروع VPN ممکن نشد. برنامه را روی صفحه باز کنید و مجوز VPN را بررسی کنید."));}
  }
  protected void onActivityResult(int rc,int code,Intent d){
   super.onActivityResult(rc,code,d);
   if(rc==1&&code==RESULT_OK&&d!=null){
-   if(d.getClipData()!=null){ClipData c=d.getClipData();for(int n=0;n<Math.min(100,c.getItemCount());n++)if(c.getItemAt(n).getUri()!=null)file(c.getItemAt(n).getUri());}
+   if(d.getClipData()!=null){ClipData c=d.getClipData();for(int n=0;n<Math.min(1000,c.getItemCount());n++)if(c.getItemAt(n).getUri()!=null)file(c.getItemAt(n).getUri());}
    else if(d.getData()!=null)file(d.getData());
   }else if(rc==2){if(code==RESULT_OK)begin();else{pending=null;emit(obj("op","status","state","down","error","مجوز VPN صادر نشد."));}}
  }
@@ -146,9 +189,9 @@ public final class Main extends Activity {
     JSONObject m=new JSONObject(message);String op=m.getString("op");
     switch(op){
      case "ready":store.execute(Main.this::load);return;
-     case "save":store.execute(()->save(m.optString("data")));return;
+     case "save":if(ready&&active==Main.this)store.execute(()->save(m.optString("data"),m.optInt("seq")));return;
      case "apps":store.execute(Main.this::apps);return;
-     case "ping":JSONArray ar=m.getJSONArray("items");for(int i=0;i<ar.length();i++){JSONObject p=ar.getJSONObject(i);probes.execute(()->probe(p));}return;
+
     }
     runOnUiThread(()->{
      try{switch(op){
@@ -160,8 +203,24 @@ public final class Main extends Activity {
         emit(obj("op","walletCopied","idx",m.getInt("idx")));
        }catch(Exception e){notice("کپی انجام نشد. آدرس را انتخاب و کپی کنید.");}
        break;
-      case "channel":startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://t.me/amir_webstudio")));break;
+      case "launcher":launcher("cheetah".equals(m.optString("value")));break;
+      case "bars":bars(m.optBoolean("day"));break;
+      case "github":startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/amir-nazarmohammadi/AmirWeb-Tunnel")));break;
+      case "channel":{
+       String channel=m.optString("url","");
+       if(!channel.matches("https://t\\.me/(?:[a-zA-Z][a-zA-Z0-9_]{3,31}|(?:\\+|joinchat/)[a-zA-Z0-9_-]{8,128})"))
+        channel="https://t.me/amir_webstudio";
+       try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(channel)));}
+       catch(ActivityNotFoundException e){notice("برای باز کردن لینک، تلگرام یا مرورگر نصب کنید.");}
+       break;
+      }
       case "pick":startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_ALLOW_MULTIPLE,true),1);break;
+      case "ping":
+       pingRequest=m;
+       try{startService(new Intent(Main.this,Engine.class).setAction("ping"));}
+       catch(Exception e){pingRequest=null;emit(obj("op","pingDone","batch",m.optInt("batch"),"error","برای سنجش پینگ، برنامه را باز نگه دارید."));}
+       break;
+      case "cancelPing":pingRequest=null;startService(new Intent(Main.this,Engine.class).setAction("cancelPing"));break;
       case "start":pending=m;if(Build.VERSION.SDK_INT>=33&&checkSelfPermission("android.permission.POST_NOTIFICATIONS")!=PackageManager.PERMISSION_GRANTED)requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"},3);else begin();break;
       case "stop":pending=request=null;startService(new Intent(Main.this,Engine.class).setAction("stop"));break;
       case "background":moveTaskToBack(true);break;

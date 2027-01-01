@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>AmirWeb Tunnel</title><link rel="stylesheet" href="style.css">
 </head>
-<body><div id="shell">
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="silhouette" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 4 2 0 0 -0.07"/></filter></defs></svg><div id="shell">
 <header dir="ltr">
 <div class="brand"><img alt="" src="mark.svg"><span>AmirWeb<em>TUNNEL</em></span></div>
 <div class="tools"><button data-do="theme" title="ظاهر برنامه" aria-label="ظاهر برنامه" data-icon="Palette"></button><button class="add" data-do="import" title="افزودن کانفیگ" aria-label="افزودن کانفیگ" data-icon="Plus"></button></div>
@@ -29,6 +29,11 @@
 </section>
 <section id="servers">
 <div class="between"><h2>سرورها <small id="count"></small></h2><button class="link" data-do="ping" id="pinger"><i data-icon="Activity"></i>پینگ همه</button></div>
+<button id="automatic" data-do="automatic" role="switch" aria-checked="false" hidden>
+<span>اتصال خودکار<small id="autoHint">کمترین پینگ و تعویض سرور در صورت قطعی</small></span><i aria-hidden="true"></i>
+</button>
+<button id="clearServers" class="danger" data-do="clear" hidden><i data-icon="Trash2"></i>حذف همهٔ کانفیگ‌ها</button>
+<div id="protocols" role="group" aria-label="پروتکل‌ها"></div>
 <div class="filters"><label><i data-icon="Search"></i><input id="query" placeholder="جست‌وجوی سرور" autocomplete="off"></label><button data-do="fav" title="نشان‌شده‌ها" aria-label="نشان‌شده‌ها" data-icon="Star"></button><button data-do="sort" title="مرتب‌سازی با پینگ" aria-label="مرتب‌سازی با پینگ" data-icon="ArrowUpDown"></button></div>
 <div id="list"></div>
 <button class="new" data-do="import"><i data-icon="Plus"></i>افزودن کانفیگ</button>
@@ -36,7 +41,7 @@
 <section id="settings">
 <div class="between"><h2>تنظیمات</h2><i data-icon="SlidersHorizontal"></i></div>
 <div id="opts"></div>
-<div class="about" dir="ltr"><img src="mark.svg" alt=""><div>AmirWeb Tunnel<small>VERSION 1.2.0</small></div></div>
+<div class="about" dir="ltr"><img src="mark.svg" alt=""><div>AmirWeb Tunnel<small>VERSION 1.3.2</small></div></div>
 </section>
 <section id="support">
 <div class="supportWrap">

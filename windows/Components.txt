@@ -1,4 +1,4 @@
-AmirWeb Tunnel for Windows — Full installer, x64, 1.2.0 (build 2)
+AmirWeb Tunnel for Windows — Full installer, x64, 1.3.2 (build 1)
 
 The installer includes the following unmodified vendor packages as separate
 prerequisites. It installs missing components after the user chooses Install.
